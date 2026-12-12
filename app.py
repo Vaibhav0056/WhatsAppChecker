@@ -1,3 +1,4 @@
+from pathlib import Path
 import tempfile
 
 import streamlit as st
@@ -23,6 +24,8 @@ from services.emotion_service import (
 from services.intent_service import (
     batch_detect_intent
 )
+
+from services.toxicity_service import detect_toxicity
 
 from services.topic_service import (
     detect_topics
@@ -100,9 +103,10 @@ if uploaded_file:
         # PARSE CHAT
         # -----------------------------------------
 
-        df = parse_whatsapp_chat(
-            temp_path
-        )
+        try:
+            df = parse_whatsapp_chat(temp_path)
+        finally:
+            Path(temp_path).unlink()
 
         if df.empty:
 
@@ -229,13 +233,9 @@ if uploaded_file:
 
                 message,
 
-                emotion_result[
-                    "emotion"
-                ],
-
-                intent_result[
-                    "primary_category"
-                ]
+                emotion_result,
+                intent_result,
+                detect_toxicity(message),
             )
         )
 
@@ -391,8 +391,10 @@ if uploaded_file:
     results_df = pd.DataFrame(
         analyses
     )
+else:
+    st.stop()
 
-   # -------------------------------------------------
+# -------------------------------------------------
 # MESSAGE TABLE
 # -------------------------------------------------
 

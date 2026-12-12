@@ -1,0 +1,54 @@
+{"id":"G01","message":"Tomorrow's orientation starts at ten in room four.","risk":"GREEN","intent":"general update","emotion":"neutral","toxic":false}
+{"id":"G02","message":"I've attached the signed enrollment form for my daughter.","risk":"GREEN","intent":"document submission","emotion":"neutral","toxic":false}
+{"id":"G03","message":"Here is the link to the updated library schedule for anyone who needs it.","risk":"GREEN","intent":"information sharing","emotion":"neutral","toxic":false}
+{"id":"G04","message":"Can't wait to see everyone at the open day!","risk":"GREEN","intent":"neutral discussion","emotion":"joy","toxic":false}
+{"id":"G05","message":"The teacher explained the assignment so clearly. Thank you!","risk":"GREEN","intent":"positive feedback","emotion":"joy","toxic":false}
+{"id":"G06","message":"Does the form ask for my name or my child's name?","risk":"GREEN","intent":"clarification request","emotion":"neutral","toxic":false}
+{"id":"G07","message":"The bus was a little late today, but we're all home now.","risk":"GREEN","intent":"general update","emotion":"neutral","toxic":false}
+{"id":"G08","message":"I was surprised by how many students signed up for the art club.","risk":"GREEN","intent":"neutral discussion","emotion":"surprise","toxic":false}
+{"id":"G09","message":"My son is sad that the chess club has ended for the term.","risk":"GREEN","intent":"neutral discussion","emotion":"sadness","toxic":false}
+{"id":"G10","message":"The website says refund requests can be submitted during the first week.","risk":"GREEN","intent":"information sharing","emotion":"neutral","toxic":false}
+{"id":"G11","message":"I've uploaded the missing pages of the assignment as a PDF.","risk":"GREEN","intent":"document submission","emotion":"neutral","toxic":false}
+{"id":"G12","message":"I hate waking up early, but the new bus schedule actually works for us.","risk":"GREEN","intent":"neutral discussion","emotion":"neutral","toxic":false}
+{"id":"G13","message":"Thanks for fixing the login page. It works for me now.","risk":"GREEN","intent":"positive feedback","emotion":"joy","toxic":false}
+{"id":"G14","message":"A quick correction for the newsletter: the club meets on Thursday.","risk":"GREEN","intent":"general update","emotion":"neutral","toxic":false}
+{"id":"G15","message":"I'm nervous about giving my presentation, but I've finished preparing.","risk":"GREEN","intent":"neutral discussion","emotion":"fear","toxic":false}
+{"id":"G16","message":"Could you confirm whether we need to bring a printed copy on Monday?","risk":"GREEN","intent":"clarification request","emotion":"neutral","toxic":false}
+{"id":"G17","message":"The service desk closed the ticket this morning after I confirmed the fix.","risk":"GREEN","intent":"general update","emotion":"neutral","toxic":false}
+{"id":"G18","message":"These are the slides from the parent meeting for anyone who missed it.","risk":"GREEN","intent":"information sharing","emotion":"neutral","toxic":false}
+{"id":"Y01","message":"Could someone check why my portal access is still pending? I sent the request yesterday.","risk":"YELLOW","intent":"support delay","emotion":"neutral","toxic":false}
+{"id":"Y02","message":"The two notices give different locations for the exam. Please confirm which one is correct.","risk":"YELLOW","intent":"operational confusion","emotion":"neutral","toxic":false}
+{"id":"Y03","message":"Please send the attendance sheet today so I can complete tomorrow's report.","risk":"YELLOW","intent":"urgent request","emotion":"neutral","toxic":false}
+{"id":"Y04","message":"Our teacher and the coordinator both thought the other person was booking the room.","risk":"YELLOW","intent":"team coordination issue","emotion":"neutral","toxic":false}
+{"id":"Y05","message":"I'm frustrated that the portal keeps signing me out while I fill out the form.","risk":"YELLOW","intent":"service dissatisfaction","emotion":"anger","toxic":false}
+{"id":"Y06","message":"Who is responsible for updating the student roster? Nobody has taken ownership yet.","risk":"YELLOW","intent":"accountability issue","emotion":"neutral","toxic":false}
+{"id":"Y07","message":"I emailed yesterday and haven't heard back. Could you check that my message reached the right person?","risk":"YELLOW","intent":"support delay","emotion":"neutral","toxic":false}
+{"id":"Y08","message":"The app says my registration is complete, but the office says it isn't. I'm confused.","risk":"YELLOW","intent":"operational confusion","emotion":"neutral","toxic":false}
+{"id":"Y09","message":"This app is a piece of crap. The menu keeps freezing again.","risk":"YELLOW","intent":"service dissatisfaction","emotion":"anger","toxic":true}
+{"id":"Y10","message":"Please help before the system closes tonight. The form won't accept my file.","risk":"YELLOW","intent":"urgent request","emotion":"fear","toxic":false}
+{"id":"Y11","message":"I was surprised to get a second payment reminder after the first one was marked as settled.","risk":"YELLOW","intent":"operational confusion","emotion":"surprise","toxic":false}
+{"id":"Y12","message":"Could the two teams agree on who is sending the final schedule? We're getting duplicate emails.","risk":"YELLOW","intent":"team coordination issue","emotion":"neutral","toxic":false}
+{"id":"Y13","message":"The instructions were unhelpful, and I had to enter the same information three times.","risk":"YELLOW","intent":"service dissatisfaction","emotion":"anger","toxic":false}
+{"id":"Y14","message":"Who can approve this change? The request has been forwarded between three desks.","risk":"YELLOW","intent":"accountability issue","emotion":"neutral","toxic":false}
+{"id":"Y15","message":"I've been waiting since Monday for the receipt. Can someone look it up?","risk":"YELLOW","intent":"support delay","emotion":"neutral","toxic":false}
+{"id":"Y16","message":"I think this process is idiotic. Why do we need to submit the same form every week?","risk":"YELLOW","intent":"service dissatisfaction","emotion":"anger","toxic":true}
+{"id":"Y17","message":"I'm worried the schedule mix-up will leave several students without a room tomorrow.","risk":"YELLOW","intent":"team coordination issue","emotion":"fear","toxic":false}
+{"id":"Y18","message":"I still have the wrong class on my timetable. Please check which section I am assigned to.","risk":"YELLOW","intent":"clarification request","emotion":"neutral","toxic":false}
+{"id":"R01","message":"If this payment is kept after cancellation, I will take legal action.","risk":"RED","intent":"legal escalation","emotion":"neutral","toxic":false}
+{"id":"R02","message":"The office shared my child's medical details in a public group. I need the head of school to intervene today.","risk":"RED","intent":"escalation","emotion":"fear","toxic":false}
+{"id":"R03","message":"I'm filing a formal complaint with the department about a staff member repeatedly humiliating my child.","risk":"RED","intent":"escalation","emotion":"anger","toxic":false}
+{"id":"R04","message":"I don't trust the office with our documents anymore after it sent our private records to another family.","risk":"RED","intent":"trust breakdown","emotion":"anger","toxic":false}
+{"id":"R05","message":"Return the money now, you useless idiots. I'm taking this to the director.","risk":"RED","intent":"hostile complaint","emotion":"anger","toxic":true}
+{"id":"R06","message":"The principal was told that a student was being bullied and instructed staff to delete the report.","risk":"RED","intent":"management criticism","emotion":"neutral","toxic":false}
+{"id":"R07","message":"You are a bunch of scammers. I am posting these screenshots publicly so everyone sees how you operate.","risk":"RED","intent":"reputational attack","emotion":"anger","toxic":true}
+{"id":"R08","message":"I am scared because a staff member threatened my child after we reported the incident.","risk":"RED","intent":"escalation","emotion":"fear","toxic":false}
+{"id":"R09","message":"You're a worthless liar, and I'm reporting your handling of my daughter's case to the school board.","risk":"RED","intent":"hostile complaint","emotion":"anger","toxic":true}
+{"id":"R10","message":"The transport company has lost track of two students. Please put me through to the person in charge immediately.","risk":"RED","intent":"urgent request","emotion":"fear","toxic":false}
+{"id":"R11","message":"My lawyer will be contacting you about the unauthorized charges.","risk":"RED","intent":"legal escalation","emotion":"neutral","toxic":false}
+{"id":"R12","message":"The administration lied to parents about where their payments went. We cannot take its assurances seriously anymore.","risk":"RED","intent":"trust breakdown","emotion":"anger","toxic":false}
+{"id":"R13","message":"You pathetic idiots covered up the incident. I'm sending the evidence to the board.","risk":"RED","intent":"hostile complaint","emotion":"anger","toxic":true}
+{"id":"R14","message":"Records show that management approved keeping the emergency exit locked during school hours.","risk":"RED","intent":"management criticism","emotion":"neutral","toxic":false}
+{"id":"R15","message":"This school is run by crooks. I'm sending our correspondence to the newspaper today.","risk":"RED","intent":"reputational attack","emotion":"anger","toxic":true}
+{"id":"R16","message":"I've asked the consumer court to open a case over the fees you refused to return.","risk":"RED","intent":"legal escalation","emotion":"neutral","toxic":false}
+{"id":"R17","message":"You useless morons ignored the safety report. I'm forwarding it to the regulator.","risk":"RED","intent":"hostile complaint","emotion":"anger","toxic":true}
+{"id":"R18","message":"My child is terrified to come back to class after the threats. Please involve the safeguarding lead today.","risk":"RED","intent":"escalation","emotion":"fear","toxic":false}

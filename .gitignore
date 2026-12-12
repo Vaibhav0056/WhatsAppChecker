@@ -22,3 +22,8 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Android build and local SDK configuration
+android/.gradle/
+android/**/build/
+android/local.properties

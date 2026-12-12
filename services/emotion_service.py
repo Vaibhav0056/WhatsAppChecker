@@ -26,7 +26,8 @@ def detect_emotion(
 
         result = emotion_classifier(
 
-            str(message)
+            str(message),
+            truncation=True
         )[0][0]
 
         return {
@@ -73,7 +74,8 @@ def batch_detect_emotion(
 
             [str(m) for m in messages],
 
-            batch_size=32
+            batch_size=32,
+            truncation=True
         )
 
         final_results = []

@@ -1,0 +1,53 @@
+{
+  "billing": [
+    "The invoice shows an extra activity fee that was never mentioned at enrollment.",
+    "When will the refund for the canceled workshop appear on my card?",
+    "Could you send me a receipt for the tuition installment I paid yesterday?",
+    "The bank confirms the transfer but the school still lists my balance as unpaid.",
+    "I was charged twice for the same registration fee this month.",
+    "Can I split the remaining school fees across two monthly payments?",
+    "The discount was approved but it is missing from the latest bill.",
+    "Please explain why the revised invoice is higher than the original amount.",
+    "The payment deadline is approaching and I have not received the account details.",
+    "I need an itemized statement showing what each of these fees covers.",
+    "The deposit should have been returned after we withdrew from the course.",
+    "Could the finance office confirm whether there is a late payment charge?",
+    "Our scholarship amount was applied to the wrong term on the statement.",
+    "The online checkout added the same supply charge to both invoices.",
+    "I made the payment online but could not download the receipt."
+  ],
+  "student transport": [
+    "The school bus passed our stop before the scheduled pickup time.",
+    "Please confirm which driver will cover the west route this afternoon.",
+    "Can the morning shuttle pick up my son at the library stop instead?",
+    "Our bus is running late and the children are still waiting outside.",
+    "The driver dropped my daughter at the old stop after the route changed.",
+    "Where should parents wait for the replacement bus after school today?",
+    "The bus route changed without notice and several families missed their pickup.",
+    "Could the transport office share the revised schedule for the east route?",
+    "The seat belt on the third row of the school bus is broken.",
+    "Does the shuttle run on days when students have early dismissal?",
+    "Our usual bus driver is away and we do not recognize the replacement vehicle.",
+    "Please ask the driver to stop at the marked crossing near the gate.",
+    "We have moved and need to switch to a different pickup location.",
+    "The transport coordinator said the route would be shorter during roadwork.",
+    "The bus tracking page still shows the vehicle at its previous stop."
+  ],
+  "account access": [
+    "My password reset link expires before I can finish signing in.",
+    "The login page will not accept the temporary password the office sent.",
+    "Could you unlock my account after the sign in attempts failed?",
+    "The verification code never arrives at the email tied to my profile.",
+    "The login screen keeps showing an error even after I change my password.",
+    "I cannot access the parent portal with the username I used last term.",
+    "How do I update the phone number used for account verification?",
+    "The portal signs me out as soon as I open my dashboard.",
+    "The password reset email is being sent to my old address.",
+    "Please remove the extra account that was created with the wrong username.",
+    "The sign in page opens normally but my credentials are rejected.",
+    "I can log in from my laptop but the mobile app rejects my password.",
+    "The account recovery prompt asks for an email I no longer have.",
+    "Our portal support ticket is about the activation code we never received.",
+    "I need to reset the password to access my child's online timetable."
+  ]
+}

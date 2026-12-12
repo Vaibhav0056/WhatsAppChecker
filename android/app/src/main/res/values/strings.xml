@@ -1,0 +1,5 @@
+<resources>
+    <string name="high_severity_alerts">High-severity alerts</string>
+    <string name="connecting">Connecting…</string>
+    <string name="connect_and_enable">Connect and enable</string>
+</resources>

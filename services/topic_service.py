@@ -18,7 +18,7 @@ topic_model = BERTopic(
 )
 
 
-def detect_topics(messages):
+def detect_topics(messages, *, strict=False):
 
     try:
 
@@ -34,7 +34,7 @@ def detect_topics(messages):
 
                     filtered.append(msg)
 
-        if len(filtered) < 5:
+        if len(filtered) < 7:
             return []
 
         topics, probs = (
@@ -94,6 +94,9 @@ def detect_topics(messages):
         return results
 
     except Exception as e:
+
+        if strict:
+            raise
 
         print(e)
 

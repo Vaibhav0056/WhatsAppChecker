@@ -23,7 +23,7 @@ WhatsAppChecker, presented in the application as EduPulse Intelligence, is a mod
 
 Unlike polarity-only sentiment analysis, the system distinguishes emotional tone from operational intent. A politely worded unresolved support request can therefore receive a high risk score even when it contains no overtly hostile language.
 
-The project provides a FastAPI interface for single-message inference and a Streamlit interface designed for analyzing exported WhatsApp conversations. It is an early-stage decision-support prototype, not a validated predictor of future incidents or a live WhatsApp integration.
+The project provides a FastAPI analysis service, a Streamlit dashboard for exported WhatsApp chats, and an Android app that updates a personal dashboard from incoming WhatsApp notification previews. The analysis is intended for decision support.
 
 ## Problem statement
 
@@ -33,11 +33,11 @@ Organizations often coordinate support, operations and stakeholder communication
 
 | Capability | Implementation |
 |---|---|
-| Chat ingestion | Text exports from supported Android and iOS formats; multiline reconstruction |
+| Chat ingestion | Android WhatsApp notification previews, plus Android and iOS text exports in Streamlit |
 | Text preparation | Unicode cleanup, lowercase normalization, URL and punctuation removal, noise filtering |
 | Emotion recognition | Pretrained DistilRoBERTa classifier |
 | Intent recognition | Zero-shot natural language inference over 18 candidate categories |
-| Toxicity analysis | Detoxify scores for toxicity, severe toxicity, insult and threat (API path) |
+| Toxicity analysis | Detoxify scores for toxicity, severe toxicity, insult and threat |
 | Language identification | `langdetect` on cleaned text (API path) |
 | Explainable severity | Explicit weights, phrase matches, critical overrides and bounded scores |
 | Triage | Green, yellow and red priorities |
@@ -45,7 +45,7 @@ Organizations often coordinate support, operations and stakeholder communication
 | Group analytics | Average severity and emotion/intent counts |
 | Integration | Bearer-token protected analysis endpoint and interactive API documentation |
 
-> **Implementation status:** The API and dashboard are present in source, but the dashboard currently uses an outdated severity-function signature. The dependency manifest also omits Detoxify. See [Known limitations](#known-limitations-and-implementation-status) before running. No end-to-end runtime verification or benchmark is claimed here.
+> See the [Android setup guide](android/README.md) for the installable app, server configuration, and notification coverage.
 
 ## Use cases
 
@@ -335,7 +335,7 @@ This weights terms that characterize a topic relative to other topics. The servi
 | Language | Python |
 | Deep learning | PyTorch, Hugging Face Transformers |
 | Semantic embeddings | Sentence Transformers, BGE |
-| Content moderation | Detoxify (additional installation currently required) |
+| Content moderation | Detoxify |
 | Unsupervised NLP | BERTopic, UMAP, HDBSCAN, scikit-learn |
 | Data manipulation | Pandas, NumPy |
 | Web API | FastAPI, Pydantic, Uvicorn |
@@ -409,10 +409,9 @@ source .venv/bin/activate
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-pip install detoxify
 ```
 
-The final command compensates for the missing dependency in the currently inspected manifest. Dependency versions are unpinned; reproducible deployments require a tested lockfile.
+Dependency versions are unpinned.
 
 ### 3. Configure authentication
 
@@ -438,11 +437,11 @@ uvicorn api.main:app --host 127.0.0.1 --port 8000
 - ReDoc: http://127.0.0.1:8000/redoc
 - Health endpoint: http://127.0.0.1:8000/health
 
-Models are initialized by their service modules and may download on first startup.
+The API loads and may download models when the first analysis request arrives.
 
 ### 5. Start the dashboard
 
-Apply the two dashboard fixes described in Known limitations first. Then run:
+Run the Streamlit dashboard for chat exports.
 
 ```bash
 streamlit run app.py
@@ -458,7 +457,7 @@ Example synthetic export:
 12/12/26, 10:30 AM - Alex: I am still waiting for a response.
 ```
 
-The project does not connect to WhatsApp accounts or automatically retrieve messages.
+For automatic analysis of new WhatsApp notification previews, see the [Android setup guide](android/README.md).
 
 ## API reference
 
@@ -466,6 +465,9 @@ The project does not connect to WhatsApp accounts or automatically retrieve mess
 |---|---|---|---|
 | GET | `/health` | None | Basic process health |
 | POST | `/analyze-message` | Bearer token | Analyze one text message |
+| GET | `/mobile/connection` | Bearer token | Verify Android app credentials |
+| POST | `/mobile/analyze-message` | Bearer token | Analyze text, with HTTP 503 when model inference fails or is busy |
+| POST | `/analyze-topics` | Bearer token | Return recurring topic terms for one batch of messages |
 | GET | `/docs` | None by default | Interactive OpenAPI documentation |
 
 ### Analyze a message
@@ -582,9 +584,6 @@ The following issues were identified through static source review. They are not 
 
 | Finding | Recommended correction |
 |---|---|
-| Dashboard calls the severity function with three arguments and label strings; the function expects four arguments and result dictionaries | Pass full emotion and intent dictionaries plus a toxicity dictionary; add Detoxify inference to the dashboard |
-| Dashboard references `results_df` outside the upload-processing block | Move the results rendering inside the successful-upload block, or guard it with explicit state |
-| Detoxify is imported but absent from `requirements.txt` | Add and test a compatible Detoxify dependency |
 | Greater-than-150-word scoring branch is unreachable | Check the larger threshold first if the intended policy is to add 20 points |
 | Topic results and distribution summaries are computed but not rendered by the inspected dashboard | Add dedicated topic and distribution panels |
 | Language detection happens after ASCII-oriented cleaning; several models are English-focused | Preserve Unicode, detect language on original input and validate multilingual pipelines |
@@ -596,22 +595,8 @@ The following issues were identified through static source review. They are not 
 | No temporal/thread-level reasoning | Add response-time and context-aware analysis; the current system does not measure actual SLA delays |
 | Unpinned dependencies and no verified benchmark | Introduce a lockfile, automated tests and evaluation reports |
 
-### Minimal dashboard interface correction
-
-Import `detect_toxicity` from `services.toxicity_service`, then replace the outdated severity call in `app.py` with:
-
-```python
-toxicity_result = detect_toxicity(message)
-severity = calculate_message_severity(
-    message, emotion_result, intent_result, toxicity_result
-)
-```
-
-Also indent the final message-table rendering block so it executes only after `results_df` is constructed. This is a proposed source correction, not a tested patch.
-
 ## Roadmap
 
-- [ ] Resolve dashboard/API service-interface drift and dependency issues.
 - [ ] Add unit tests for parsing, scoring boundaries, overrides and authentication.
 - [ ] Centralize single-message and bulk inference in a shared orchestration service.
 - [ ] Add Unicode-preserving multilingual preprocessing and model evaluation.

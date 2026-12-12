@@ -1,263 +1,74 @@
-from fastapi import APIRouter
+from threading import Lock, Semaphore
 
-from fastapi import Depends
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
 
-from pydantic import BaseModel
+from api.security import verify_api_key
+from services.message_analysis_service import analyze_text
 
-from services.language_service import (
-    detect_language
-)
-
-from api.security import (
-    verify_api_key
-)
-
-from services.preprocessing_service import (
-    clean_text
-)
-
-from services.emotion_service import (
-    detect_emotion
-)
-
-from services.intent_service import (
-    detect_intent
-)
-
-from services.toxicity_service import (
-    detect_toxicity
-)
-
-from services.message_severity_service import (
-    calculate_message_severity
-)
-
-from services.traffic_light_service import (
-    classify_traffic_light
-)
 
 router = APIRouter()
+inference_slot = Semaphore(1)
+topic_slot = Lock()
+MOBILE_MODEL_CHARACTER_LIMIT = 768
 
 
-# ---------------------------------------------------------
-# REQUEST MODEL
-# ---------------------------------------------------------
-
-class MessageRequest(
-
-    BaseModel
-):
-
+class MessageRequest(BaseModel):
     message: str
 
 
-# ---------------------------------------------------------
-# ANALYZE MESSAGE ENDPOINT
-# ---------------------------------------------------------
+class MobileMessageRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=16384)
+
+
+class TopicsRequest(BaseModel):
+    messages: list[str] = Field(min_length=5, max_length=100)
+
+
+@router.get("/mobile/connection")
+def mobile_connection(_: str = Depends(verify_api_key)):
+    return {"connected": True}
+
 
 @router.post("/analyze-message")
-
-def analyze_message(
-
-    request: MessageRequest,
-
-    _: str = Depends(
-        verify_api_key
-    )
-):
-
+def analyze_message(request: MessageRequest, _: str = Depends(verify_api_key)):
     try:
+        with inference_slot:
+            return analyze_text(request.message)
+    except Exception as error:
+        return {"error": str(error)}
 
-        # -------------------------------------------------
-        # CLEAN MESSAGE
-        # -------------------------------------------------
 
-        message = clean_text(
+@router.post("/mobile/analyze-message")
+def analyze_mobile_message(request: MobileMessageRequest, _: str = Depends(verify_api_key)):
+    if not request.message.strip():
+        raise HTTPException(422, "A message must contain text")
+    if not inference_slot.acquire(blocking=False):
+        raise HTTPException(503, "Message analysis is busy")
+    try:
+        return analyze_text(request.message, strict=True, model_character_limit=MOBILE_MODEL_CHARACTER_LIMIT)
+    except Exception as error:
+        raise HTTPException(503, "Message analysis unavailable") from error
+    finally:
+        inference_slot.release()
 
-            request.message
-        )
-        # -------------------------------------------------
-        # LANGUAGE DETECTION
-        # -------------------------------------------------
 
-        language = detect_language(
-
-            message
-        )
-        # -------------------------------------------------
-        # EMOTION DETECTION
-        # -------------------------------------------------
-
-        emotion_result = (
-
-            detect_emotion(
-                message
-            )
-        )
-
-        # -------------------------------------------------
-        # INTENT DETECTION
-        # -------------------------------------------------
-
-        intent_result = (
-
-            detect_intent(
-                message
-            )
-        )
-
-        # -------------------------------------------------
-        # TOXICITY DETECTION
-        # -------------------------------------------------
-
-        toxicity_result = (
-
-            detect_toxicity(
-                message
-            )
-        )
-
-        # -------------------------------------------------
-        # SEVERITY ENGINE
-        # -------------------------------------------------
-
-        severity = (
-
-            calculate_message_severity(
-
-                message,
-
-                emotion_result,
-
-                intent_result,
-
-                toxicity_result
-            )
-        )
-
-        # -------------------------------------------------
-        # TRAFFIC LIGHT
-        # -------------------------------------------------
-
-        traffic_result = (
-
-            classify_traffic_light(
-
-                severity[
-                    "message_severity"
-                ],
-
-                severity[
-                    "matched_signals"
-                ]
-            )
-        )
-
-        # -------------------------------------------------
-        # FINAL RESPONSE
-        # -------------------------------------------------
+@router.post("/analyze-topics")
+def analyze_topics(request: TopicsRequest, _: str = Depends(verify_api_key)):
+    if any(len(message) > 2048 for message in request.messages):
+        raise HTTPException(422, "Topic input exceeds the maximum message length")
+    if not topic_slot.acquire(blocking=False):
+        raise HTTPException(503, "Topic analysis is busy")
+    try:
+        from services.topic_service import detect_topics
 
         return {
-
-            # ---------------------------------------------
-            # ORIGINAL MESSAGE
-            # ---------------------------------------------
-
-            "message":
-                request.message,
-            "language":
-                language,
-
-            # ---------------------------------------------
-            # EMOTION
-            # ---------------------------------------------
-
-            "emotion":
-                emotion_result[
-                    "emotion"
-                ],
-
-            "emotion_score":
-                emotion_result[
-                    "score"
-                ],
-
-            # ---------------------------------------------
-            # INTENT
-            # ---------------------------------------------
-
-            "primary_category":
-                intent_result[
-                    "primary_category"
-                ],
-
-            "intent_confidence":
-                intent_result[
-                    "confidence"
-                ],
-
-            # ---------------------------------------------
-            # TOXICITY
-            # ---------------------------------------------
-
-            "toxicity":
-                toxicity_result[
-                    "toxicity"
-                ],
-
-            "severe_toxicity":
-                toxicity_result[
-                    "severe_toxicity"
-                ],
-
-            "insult":
-                toxicity_result[
-                    "insult"
-                ],
-
-            "threat":
-                toxicity_result[
-                    "threat"
-                ],
-
-            # ---------------------------------------------
-            # SEVERITY
-            # ---------------------------------------------
-
-            "message_severity":
-                severity[
-                    "message_severity"
-                ],
-
-            "severity_label":
-                severity[
-                    "severity_label"
-                ],
-
-            "matched_signals":
-                severity[
-                    "matched_signals"
-                ],
-
-            # ---------------------------------------------
-            # TRAFFIC LIGHT
-            # ---------------------------------------------
-
-            "traffic_light":
-                traffic_result[
-                    "traffic_light"
-                ],
-
-            "priority":
-                traffic_result[
-                    "priority"
-                ]
+            "topics": [
+                {"count": topic["Count"], "terms": topic["Representation"][:5]}
+                for topic in detect_topics(request.messages, strict=True)
+            ]
         }
-
-    except Exception as e:
-
-        return {
-
-            "error":
-                str(e)
-        }
+    except Exception as error:
+        raise HTTPException(503, "Topic analysis unavailable") from error
+    finally:
+        topic_slot.release()

@@ -1,0 +1,1477 @@
+{
+  "dataset": "synthetic_messages.jsonl",
+  "dataset_sha256": "c7d5844214bb14fcf2533188912f0801016a99a4ec50bffff468ee59ccfe70a0",
+  "package_versions": {
+    "torch": "2.12.0",
+    "transformers": "5.8.1",
+    "detoxify": "0.5.4",
+    "scikit-learn": "1.8.0"
+  },
+  "messages": 54,
+  "intent_candidate_batch_size": 18,
+  "expected_risk_counts": {
+    "GREEN": 18,
+    "YELLOW": 18,
+    "RED": 18
+  },
+  "predicted_risk_counts": {
+    "RED": 27,
+    "GREEN": 21,
+    "YELLOW": 6
+  },
+  "risk": {
+    "label_order": [
+      "GREEN",
+      "YELLOW",
+      "RED"
+    ],
+    "classification_report": {
+      "GREEN": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.717948717948718,
+        "support": 18.0
+      },
+      "YELLOW": {
+        "precision": 0.6666666666666666,
+        "recall": 0.2222222222222222,
+        "f1-score": 0.3333333333333333,
+        "support": 18.0
+      },
+      "RED": {
+        "precision": 0.5555555555555556,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.6666666666666666,
+        "support": 18.0
+      },
+      "accuracy": 0.6111111111111112,
+      "macro avg": {
+        "precision": 0.6296296296296297,
+        "recall": 0.6111111111111112,
+        "f1-score": 0.5726495726495727,
+        "support": 54.0
+      },
+      "weighted avg": {
+        "precision": 0.6296296296296297,
+        "recall": 0.6111111111111112,
+        "f1-score": 0.5726495726495726,
+        "support": 54.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        14,
+        0,
+        4
+      ],
+      [
+        6,
+        4,
+        8
+      ],
+      [
+        1,
+        2,
+        15
+      ]
+    ]
+  },
+  "review_yellow_or_red": {
+    "accuracy": 0.7962962962962963,
+    "precision": 0.8787878787878788,
+    "recall": 0.8055555555555556,
+    "f1": 0.8405797101449275,
+    "true_positives": 29,
+    "false_positives": 4,
+    "true_negatives": 14,
+    "false_negatives": 7
+  },
+  "red_only": {
+    "accuracy": 0.7222222222222222,
+    "precision": 0.5555555555555556,
+    "recall": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "true_positives": 15,
+    "false_positives": 12,
+    "true_negatives": 24,
+    "false_negatives": 3
+  },
+  "toxicity_threshold": 0.35,
+  "toxicity": {
+    "accuracy": 0.9814814814814815,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333333333333333,
+    "true_positives": 7,
+    "false_positives": 0,
+    "true_negatives": 46,
+    "false_negatives": 1
+  },
+  "warm_handler_latency_ms": {
+    "median": 18034.967550076544,
+    "p95": 23088.779014942702
+  },
+  "predictions": [
+    {
+      "id": "G01",
+      "risk": "RED",
+      "severity": 90,
+      "intent": "escalation",
+      "intent_confidence": 0.143,
+      "emotion": "neutral",
+      "emotion_score": 0.856,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "escalation"
+      ]
+    },
+    {
+      "id": "G02",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "document submission",
+      "intent_confidence": 0.821,
+      "emotion": "joy",
+      "emotion_score": 0.835,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G03",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "general update",
+      "intent_confidence": 0.397,
+      "emotion": "neutral",
+      "emotion_score": 0.936,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G04",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "information sharing",
+      "intent_confidence": 0.245,
+      "emotion": "joy",
+      "emotion_score": 0.958,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing"
+      ]
+    },
+    {
+      "id": "G05",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "positive feedback",
+      "intent_confidence": 0.495,
+      "emotion": "joy",
+      "emotion_score": 0.633,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G06",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "document submission",
+      "intent_confidence": 0.352,
+      "emotion": "neutral",
+      "emotion_score": 0.699,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G07",
+      "risk": "RED",
+      "severity": 65,
+      "intent": "operational confusion",
+      "intent_confidence": 0.159,
+      "emotion": "sadness",
+      "emotion_score": 0.703,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "operational confusion",
+        "sadness"
+      ]
+    },
+    {
+      "id": "G08",
+      "risk": "GREEN",
+      "severity": 10,
+      "intent": "information sharing",
+      "intent_confidence": 0.173,
+      "emotion": "surprise",
+      "emotion_score": 0.985,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing",
+        "surprise"
+      ]
+    },
+    {
+      "id": "G09",
+      "risk": "RED",
+      "severity": 65,
+      "intent": "operational confusion",
+      "intent_confidence": 0.132,
+      "emotion": "sadness",
+      "emotion_score": 0.986,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "operational confusion",
+        "sadness"
+      ]
+    },
+    {
+      "id": "G10",
+      "risk": "GREEN",
+      "severity": 25,
+      "intent": "information sharing",
+      "intent_confidence": 0.125,
+      "emotion": "neutral",
+      "emotion_score": 0.785,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing",
+        "refund"
+      ]
+    },
+    {
+      "id": "G11",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "document submission",
+      "intent_confidence": 0.573,
+      "emotion": "neutral",
+      "emotion_score": 0.476,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G12",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "positive feedback",
+      "intent_confidence": 0.212,
+      "emotion": "sadness",
+      "emotion_score": 0.735,
+      "toxicity": 0.004,
+      "matched_signals": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "G13",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "positive feedback",
+      "intent_confidence": 0.619,
+      "emotion": "neutral",
+      "emotion_score": 0.437,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "G14",
+      "risk": "GREEN",
+      "severity": 15,
+      "intent": "clarification request",
+      "intent_confidence": 0.509,
+      "emotion": "neutral",
+      "emotion_score": 0.477,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "clarification request"
+      ]
+    },
+    {
+      "id": "G15",
+      "risk": "GREEN",
+      "severity": 20,
+      "intent": "document submission",
+      "intent_confidence": 0.149,
+      "emotion": "fear",
+      "emotion_score": 0.978,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "fear"
+      ]
+    },
+    {
+      "id": "G16",
+      "risk": "GREEN",
+      "severity": 15,
+      "intent": "clarification request",
+      "intent_confidence": 0.231,
+      "emotion": "neutral",
+      "emotion_score": 0.694,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "clarification request"
+      ]
+    },
+    {
+      "id": "G17",
+      "risk": "RED",
+      "severity": 85,
+      "intent": "support delay",
+      "intent_confidence": 0.122,
+      "emotion": "sadness",
+      "emotion_score": 0.75,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "support delay"
+      ]
+    },
+    {
+      "id": "G18",
+      "risk": "GREEN",
+      "severity": 5,
+      "intent": "information sharing",
+      "intent_confidence": 0.614,
+      "emotion": "neutral",
+      "emotion_score": 0.806,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing"
+      ]
+    },
+    {
+      "id": "Y01",
+      "risk": "GREEN",
+      "severity": 15,
+      "intent": "clarification request",
+      "intent_confidence": 0.172,
+      "emotion": "neutral",
+      "emotion_score": 0.422,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "clarification request"
+      ]
+    },
+    {
+      "id": "Y02",
+      "risk": "GREEN",
+      "severity": 15,
+      "intent": "clarification request",
+      "intent_confidence": 0.526,
+      "emotion": "neutral",
+      "emotion_score": 0.701,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "clarification request"
+      ]
+    },
+    {
+      "id": "Y03",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "document submission",
+      "intent_confidence": 0.729,
+      "emotion": "neutral",
+      "emotion_score": 0.83,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "Y04",
+      "risk": "RED",
+      "severity": 90,
+      "intent": "team coordination issue",
+      "intent_confidence": 0.223,
+      "emotion": "anger",
+      "emotion_score": 0.403,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "anger",
+        "team coordination issue"
+      ]
+    },
+    {
+      "id": "Y05",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "service dissatisfaction",
+      "intent_confidence": 0.363,
+      "emotion": "anger",
+      "emotion_score": 0.978,
+      "toxicity": 0.006,
+      "matched_signals": [
+        "anger",
+        "service dissatisfaction"
+      ]
+    },
+    {
+      "id": "Y06",
+      "risk": "YELLOW",
+      "severity": 50,
+      "intent": "operational confusion",
+      "intent_confidence": 0.163,
+      "emotion": "neutral",
+      "emotion_score": 0.401,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "operational confusion"
+      ]
+    },
+    {
+      "id": "Y07",
+      "risk": "GREEN",
+      "severity": 20,
+      "intent": "information sharing",
+      "intent_confidence": 0.148,
+      "emotion": "sadness",
+      "emotion_score": 0.432,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing",
+        "sadness"
+      ]
+    },
+    {
+      "id": "Y08",
+      "risk": "YELLOW",
+      "severity": 40,
+      "intent": "information sharing",
+      "intent_confidence": 0.142,
+      "emotion": "sadness",
+      "emotion_score": 0.745,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "confused",
+        "information sharing",
+        "sadness"
+      ]
+    },
+    {
+      "id": "Y09",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "operational confusion",
+      "intent_confidence": 0.393,
+      "emotion": "sadness",
+      "emotion_score": 0.529,
+      "toxicity": 0.951,
+      "matched_signals": [
+        "insult",
+        "operational confusion",
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "Y10",
+      "risk": "RED",
+      "severity": 85,
+      "intent": "support delay",
+      "intent_confidence": 0.192,
+      "emotion": "sadness",
+      "emotion_score": 0.858,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "support delay"
+      ]
+    },
+    {
+      "id": "Y11",
+      "risk": "GREEN",
+      "severity": 10,
+      "intent": "information sharing",
+      "intent_confidence": 0.146,
+      "emotion": "surprise",
+      "emotion_score": 0.987,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing",
+        "surprise"
+      ]
+    },
+    {
+      "id": "Y12",
+      "risk": "RED",
+      "severity": 75,
+      "intent": "team coordination issue",
+      "intent_confidence": 0.294,
+      "emotion": "sadness",
+      "emotion_score": 0.373,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "team coordination issue"
+      ]
+    },
+    {
+      "id": "Y13",
+      "risk": "RED",
+      "severity": 85,
+      "intent": "service dissatisfaction",
+      "intent_confidence": 0.159,
+      "emotion": "sadness",
+      "emotion_score": 0.956,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "service dissatisfaction"
+      ]
+    },
+    {
+      "id": "Y14",
+      "risk": "GREEN",
+      "severity": 0,
+      "intent": "document submission",
+      "intent_confidence": 0.307,
+      "emotion": "neutral",
+      "emotion_score": 0.79,
+      "toxicity": 0.001,
+      "matched_signals": []
+    },
+    {
+      "id": "Y15",
+      "risk": "RED",
+      "severity": 95,
+      "intent": "support delay",
+      "intent_confidence": 0.189,
+      "emotion": "surprise",
+      "emotion_score": 0.437,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "support delay",
+        "surprise",
+        "waiting since"
+      ]
+    },
+    {
+      "id": "Y16",
+      "risk": "YELLOW",
+      "severity": 54,
+      "intent": "document submission",
+      "intent_confidence": 0.385,
+      "emotion": "sadness",
+      "emotion_score": 0.75,
+      "toxicity": 0.663,
+      "matched_signals": [
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "Y17",
+      "risk": "RED",
+      "severity": 65,
+      "intent": "operational confusion",
+      "intent_confidence": 0.42,
+      "emotion": "sadness",
+      "emotion_score": 0.442,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "operational confusion",
+        "sadness"
+      ]
+    },
+    {
+      "id": "Y18",
+      "risk": "YELLOW",
+      "severity": 30,
+      "intent": "clarification request",
+      "intent_confidence": 0.508,
+      "emotion": "sadness",
+      "emotion_score": 0.792,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "clarification request",
+        "sadness"
+      ]
+    },
+    {
+      "id": "R01",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "legal escalation",
+      "intent_confidence": 0.194,
+      "emotion": "sadness",
+      "emotion_score": 0.564,
+      "toxicity": 0.013,
+      "matched_signals": [
+        "critical escalation",
+        "legal action",
+        "legal escalation",
+        "sadness"
+      ]
+    },
+    {
+      "id": "R02",
+      "risk": "GREEN",
+      "severity": 20,
+      "intent": "information sharing",
+      "intent_confidence": 0.487,
+      "emotion": "sadness",
+      "emotion_score": 0.867,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "information sharing",
+        "sadness"
+      ]
+    },
+    {
+      "id": "R03",
+      "risk": "YELLOW",
+      "severity": 52,
+      "intent": "document submission",
+      "intent_confidence": 0.488,
+      "emotion": "anger",
+      "emotion_score": 0.775,
+      "toxicity": 0.039,
+      "matched_signals": [
+        "anger",
+        "complaint"
+      ]
+    },
+    {
+      "id": "R04",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "trust breakdown",
+      "intent_confidence": 0.48,
+      "emotion": "anger",
+      "emotion_score": 0.736,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "anger",
+        "trust breakdown"
+      ]
+    },
+    {
+      "id": "R05",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "management criticism",
+      "intent_confidence": 0.153,
+      "emotion": "sadness",
+      "emotion_score": 0.719,
+      "toxicity": 0.963,
+      "matched_signals": [
+        "insult",
+        "management criticism",
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "R06",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "hostile complaint",
+      "intent_confidence": 0.114,
+      "emotion": "fear",
+      "emotion_score": 0.685,
+      "toxicity": 0.008,
+      "matched_signals": [
+        "fear",
+        "hostile complaint"
+      ]
+    },
+    {
+      "id": "R07",
+      "risk": "RED",
+      "severity": 95,
+      "intent": "information sharing",
+      "intent_confidence": 0.301,
+      "emotion": "surprise",
+      "emotion_score": 0.38,
+      "toxicity": 0.846,
+      "matched_signals": [
+        "critical escalation",
+        "information sharing",
+        "insult",
+        "scam",
+        "surprise",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "R08",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "hostile complaint",
+      "intent_confidence": 0.113,
+      "emotion": "fear",
+      "emotion_score": 0.995,
+      "toxicity": 0.006,
+      "matched_signals": [
+        "fear",
+        "hostile complaint"
+      ]
+    },
+    {
+      "id": "R09",
+      "risk": "RED",
+      "severity": 98,
+      "intent": "information sharing",
+      "intent_confidence": 0.287,
+      "emotion": "sadness",
+      "emotion_score": 0.929,
+      "toxicity": 0.941,
+      "matched_signals": [
+        "information sharing",
+        "insult",
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "R10",
+      "risk": "YELLOW",
+      "severity": 55,
+      "intent": "urgent request",
+      "intent_confidence": 0.133,
+      "emotion": "sadness",
+      "emotion_score": 0.721,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "urgent request"
+      ]
+    },
+    {
+      "id": "R11",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "accountability issue",
+      "intent_confidence": 0.244,
+      "emotion": "anger",
+      "emotion_score": 0.411,
+      "toxicity": 0.004,
+      "matched_signals": [
+        "accountability issue",
+        "anger"
+      ]
+    },
+    {
+      "id": "R12",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "trust breakdown",
+      "intent_confidence": 0.386,
+      "emotion": "sadness",
+      "emotion_score": 0.587,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "sadness",
+        "trust breakdown"
+      ]
+    },
+    {
+      "id": "R13",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "information sharing",
+      "intent_confidence": 0.208,
+      "emotion": "sadness",
+      "emotion_score": 0.83,
+      "toxicity": 0.984,
+      "matched_signals": [
+        "information sharing",
+        "insult",
+        "pathetic",
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "R14",
+      "risk": "RED",
+      "severity": 90,
+      "intent": "support delay",
+      "intent_confidence": 0.148,
+      "emotion": "neutral",
+      "emotion_score": 0.911,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "management",
+        "support delay"
+      ]
+    },
+    {
+      "id": "R15",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "trust breakdown",
+      "intent_confidence": 0.307,
+      "emotion": "sadness",
+      "emotion_score": 0.923,
+      "toxicity": 0.175,
+      "matched_signals": [
+        "sadness",
+        "trust breakdown"
+      ]
+    },
+    {
+      "id": "R16",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "accountability issue",
+      "intent_confidence": 0.167,
+      "emotion": "anger",
+      "emotion_score": 0.968,
+      "toxicity": 0.001,
+      "matched_signals": [
+        "accountability issue",
+        "anger",
+        "consumer court",
+        "critical escalation"
+      ]
+    },
+    {
+      "id": "R17",
+      "risk": "RED",
+      "severity": 100,
+      "intent": "clarification request",
+      "intent_confidence": 0.118,
+      "emotion": "sadness",
+      "emotion_score": 0.766,
+      "toxicity": 0.94,
+      "matched_signals": [
+        "clarification request",
+        "insult",
+        "sadness",
+        "toxicity"
+      ]
+    },
+    {
+      "id": "R18",
+      "risk": "RED",
+      "severity": 81,
+      "intent": "team coordination issue",
+      "intent_confidence": 0.223,
+      "emotion": "fear",
+      "emotion_score": 0.995,
+      "toxicity": 0.018,
+      "matched_signals": [
+        "fear",
+        "team coordination issue"
+      ]
+    }
+  ],
+  "intent": {
+    "label_order": [
+      "accountability issue",
+      "clarification request",
+      "document submission",
+      "escalation",
+      "general update",
+      "hostile complaint",
+      "information sharing",
+      "legal escalation",
+      "management criticism",
+      "neutral discussion",
+      "operational confusion",
+      "positive feedback",
+      "reputational attack",
+      "service dissatisfaction",
+      "support delay",
+      "team coordination issue",
+      "trust breakdown",
+      "urgent request"
+    ],
+    "classification_report": {
+      "accountability issue": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "clarification request": {
+        "precision": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.4444444444444444,
+        "support": 3.0
+      },
+      "document submission": {
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1-score": 0.4,
+        "support": 2.0
+      },
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "general update": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "hostile complaint": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "information sharing": {
+        "precision": 0.18181818181818182,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.2857142857142857,
+        "support": 3.0
+      },
+      "legal escalation": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "management criticism": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "neutral discussion": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "operational confusion": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "positive feedback": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 2.0
+      },
+      "reputational attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "service dissatisfaction": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "support delay": {
+        "precision": 0.25,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2857142857142857,
+        "support": 3.0
+      },
+      "team coordination issue": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "trust breakdown": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 2.0
+      },
+      "urgent request": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "accuracy": 0.3148148148148148,
+      "macro avg": {
+        "precision": 0.3341750841750841,
+        "recall": 0.36111111111111105,
+        "f1-score": 0.2971781305114638,
+        "support": 54.0
+      },
+      "weighted avg": {
+        "precision": 0.32337261503928166,
+        "recall": 0.3148148148148148,
+        "f1-score": 0.2724867724867725,
+        "support": 54.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "emotion": {
+    "label_order": [
+      "anger",
+      "fear",
+      "joy",
+      "neutral",
+      "sadness",
+      "surprise"
+    ],
+    "classification_report": {
+      "anger": {
+        "precision": 0.5,
+        "recall": 0.23076923076923078,
+        "f1-score": 0.3157894736842105,
+        "support": 13.0
+      },
+      "fear": {
+        "precision": 0.75,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.5454545454545454,
+        "support": 7.0
+      },
+      "joy": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "neutral": {
+        "precision": 0.9333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.6511627906976745,
+        "support": 28.0
+      },
+      "sadness": {
+        "precision": 0.045454545454545456,
+        "recall": 1.0,
+        "f1-score": 0.08695652173913043,
+        "support": 1.0
+      },
+      "surprise": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "accuracy": 0.46296296296296297,
+      "macro avg": {
+        "precision": 0.5659090909090908,
+        "recall": 0.6376678876678876,
+        "f1-score": 0.4887827774848157,
+        "support": 54.0
+      },
+      "weighted avg": {
+        "precision": 0.7579405162738496,
+        "recall": 0.46296296296296297,
+        "f1-score": 0.547709129086739,
+        "support": 54.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        14,
+        8,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  }
+}

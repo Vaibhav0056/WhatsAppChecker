@@ -14,7 +14,9 @@ toxicity_model = Detoxify(
 
 def detect_toxicity(
 
-    message
+    message,
+    *,
+    strict=False
 ):
 
     try:
@@ -76,6 +78,9 @@ def detect_toxicity(
         }
 
     except Exception as e:
+
+        if strict:
+            raise
 
         print(e)
 
